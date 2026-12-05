@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Encuentra tu perfume | Olvera Perfumes</title>
+<meta name="description" content="Contesta 8 preguntas y te recomendamos 3 perfumes originales que van contigo.">
+<meta property="og:title" content="¿Qué perfume va contigo? | Olvera Perfumes">
+<meta property="og:description" content="Contesta 8 preguntas y te recomendamos 3 perfumes originales.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Inter:wght@400;600;700&display=swap">
+<style>
+/* Mismo estilo que olveraperfumes.com: barra dorada, header negro, fondo blanco, Lora en títulos, Inter en texto, botón dorado */
+:root{--oro:#D4AF37;--oro-barra:#C9A227;--negro:#000;--header:#121212;--gris:#6b6b6b;--linea:rgba(0,0,0,.3);--suave:rgba(0,0,0,.06)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff;color:#000;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100dvh;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.barra-top{background:var(--oro-barra);color:#000;font-size:13px;text-transform:uppercase;text-align:center;padding:8px 12px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header{background:var(--header);color:#fff;display:grid;grid-template-columns:72px 1fr 72px;align-items:center;padding:10px 16px;min-height:72px}
+header img{height:52px;justify-self:center}
+.atras{font-size:14px;color:#fff;padding:8px 0;visibility:hidden;text-align:left}
+.atras.ver{visibility:visible}
+.tienda{justify-self:end;font-size:13px;color:#fff;text-decoration:none;opacity:.85}
+.wrap{width:100%;max-width:960px;margin:0 auto;padding:22px 20px 40px;flex:1;display:flex;flex-direction:column}
+.barra{height:4px;background:#eee;border-radius:4px;margin:0 0 24px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--oro);transition:width .35s ease}
+.paso{font-size:13px;color:var(--gris);letter-spacing:.02em}
+h1,h2{text-align:center;white-space:nowrap;overflow:hidden}
+h1{font-family:Lora,serif;font-weight:700;font-size:52px;line-height:1.15}
+h2{font-family:Lora,serif;font-weight:700;font-size:38px;line-height:1.2;margin:6px 0 8px}
+.paso,.hint,.sub{text-align:center;display:block}
+.puntos{justify-content:center}
+.sub{color:#333;font-size:17px;line-height:1.55;margin-top:12px}
+.hint{color:var(--gris);font-size:13px;margin-bottom:16px}
+.ops{display:grid;gap:12px;margin-top:12px}
+.op{display:flex;align-items:center;gap:14px;text-align:left;padding:15px 16px;border:.8px solid var(--linea);border-radius:4px;background:#fff;transition:border-color .15s,background .15s}
+.op:hover{border-color:#000}
+.op.sel{border-color:#000;background:var(--suave)}
+.op b{display:block;font-weight:600;font-size:15px}
+.op small{display:block;color:var(--gris);font-size:13px;margin-top:3px;line-height:1.35}
+.op .chk{margin-left:auto;width:20px;height:20px;flex:none;border:.8px solid var(--linea);border-radius:4px;display:grid;place-items:center;background:#fff}
+.op.sel .chk{background:#000;border-color:#000}
+.op.sel .chk:after{content:'';width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;text-align:center;padding:12px 16px;border-radius:15px;background:var(--oro);color:#000;font-size:17px;text-decoration:none;transition:opacity .15s}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.sec{background:#fff;color:#000;border:.8px solid #000;border-radius:40px;font-size:14px;min-height:42px}
+.pie{margin-top:auto;padding-top:24px}
+.intro{flex:1;display:flex;flex-direction:column;justify-content:center;padding:10px 0}
+.puntos{display:flex;gap:16px;margin-top:22px;color:#333;font-size:13px;flex-wrap:wrap}
+.puntos span:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--oro);margin-right:7px;vertical-align:middle}
+.res-top{margin-bottom:18px}
+.card{border-bottom:1px solid #eee;padding-bottom:22px;margin-bottom:22px}
+.foto{background:#fff;aspect-ratio:1/1;display:grid;place-items:center;position:relative;width:100%;max-width:340px;margin:0 auto}
+.foto img{max-width:86%;max-height:92%;object-fit:contain}
+.match{position:absolute;top:8px;left:0;background:#000;color:var(--oro);border-radius:4px;padding:5px 9px;text-align:center;line-height:1.1}
+.match b{font-size:18px;font-weight:700;display:block}
+.match small{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.badge{position:absolute;top:8px;right:0;background:var(--oro);color:#000;font-size:12px;font-weight:600;padding:6px 10px;border-radius:40px}
+.info{padding-top:10px}
+.marca{font-size:13px;color:var(--gris)}
+.nom{font-family:Lora,serif;font-weight:700;font-size:22px;line-height:1.2;margin:2px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chips span{font-size:12px;border:.8px solid var(--linea);border-radius:4px;padding:4px 9px;color:#000}
+.notas{font-size:14px;color:#333;line-height:1.5;margin-bottom:12px}
+.notas b{color:#000;font-weight:600}
+.precio{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.precio b{font-size:24px;font-weight:400}
+.precio s{color:var(--gris);font-size:15px}
+.precio small{color:var(--gris);font-size:13px}
+.acc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acc a{font-size:15px}
+.acc a.sec{border-radius:15px;min-height:46px}
+.mas{margin:6px 0 12px}
+.regalo{border:.8px solid var(--oro);background:#fbf6e6;border-radius:4px;padding:12px 14px;font-size:14px;line-height:1.45;margin-top:6px}
+.nota-legal{font-size:12px;color:var(--gris);text-align:center;line-height:1.5;margin-top:18px}
+.oculto{display:none}
+.fade{animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* pantallas grandes: más amplio */
+@media(min-width:720px){
+ .wrap{padding-top:30px}
+ .ops{grid-template-columns:1fr 1fr;gap:14px}
+ .op{padding:22px 22px}.op b{font-size:18px}.op small{font-size:15px}
+ .paso,.hint{font-size:15px}
+ .pie{max-width:440px;width:100%;margin-left:auto;margin-right:auto}
+ .btn{font-size:18px;min-height:54px}
+ .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center}
+ .foto{max-width:420px}
+ .info{padding-top:0}.nom{font-size:30px}.notas{font-size:16px}.precio b{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="barra-top">Perfumes 100% originales · Hasta 3 MSI</div>
+<header>
+  <button class="atras" id="atras" aria-label="Pregunta anterior">← Atrás</button>
+  <img src="https://dcdn-us.mitiendanube.com/stores/005/938/542/themes/common/logo-169045724-1752086820-32078d855f8abf14f13cfe1dff1e945f1752086820-320-0.webp" alt="Olvera Perfumes" onerror="this.src='logo.webp'">
+  <a class="tienda" href="https://www.olveraperfumes.com/">Tienda</a>
+</header>
+<div class="wrap">
+  <div class="barra oculto" id="barra"><i></i></div>
+  <main id="app" class="fade"></main>
+</div>
+<script src="catalogo.js"></script>
+<script>
+const WHATSAPP = '528115333930';
+const TIENDA = 'https://www.olveraperfumes.com/productos/';
+const IMPULSO_STOCK_PARADO = 0.6; // pequeño desempate a favor de Liquidación / NO RESURTIR (solo si ya es buena opción)
+
+const FAM = {F:'Fresco',D:'Dulce',E:'Cálido y especiado',A:'Amaderado',Fr:'Frutal',Fl:'Floral'};
+const OC = {diario:'Día a día',oficina:'Trabajo',citas:'Citas',fiesta:'Fiestas',formal:'Formal',deporte:'Aire libre'};
+const INT = {1:'Discreto',2:'Se nota',3:'Deja huella'};
+const CLIMA = {calor:'Para calor',frio:'Para frío',todo:'Todo el año'};
+
+const PREGUNTAS = [
+ {id:'para', t:'¿Para quién es?', ops:[
+   {v:'el', b:'Para mí', s:'Busco perfume de hombre'},
+   {v:'ella', b:'Para mí', s:'Busco perfume de mujer'},
+   {v:'regalo_el', b:'Es un regalo para él'},
+   {v:'regalo_ella', b:'Es un regalo para ella'}]},
+ {id:'edad', t:'¿Cuántos años tienes?', tr:'¿Cuántos años tiene?', ops:[
+   {v:'teen', b:'Menos de 18'},
+   {v:'joven', b:'De 18 a 24'},
+   {v:'adulto', b:'De 25 a 39'},
+   {v:'maduro', b:'40 o más'}]},
+ {id:'formato', t:'¿Qué buscas?', ops:[
+   {v:'decant', b:'Decant', s:'3, 5 o 10 ml. Para probarlo o traerlo en la mochila'},
+   {v:'botella', b:'Botella completa', s:'El perfume original en su presentación completa'}]},
+ {id:'oc', t:'¿Para qué lo vas a usar más?', tr:'¿Para qué lo va a usar más?', hint:'Elige hasta 2', max:2, ops:[
+   {v:'diario', b:'Día a día', s:'Escuela, trabajo, salir con amigos'},
+   {v:'citas', b:'Citas', s:'Una salida especial'},
+   {v:'fiesta', b:'Fiestas y antros', s:'De noche, para destacar'},
+   {v:'formal', b:'Eventos formales', s:'Bodas, cenas, juntas importantes'},
+   {v:'deporte', b:'Gym y aire libre', s:'Algo fresco que no empalague'}]},
+ {id:'fam', t:'¿Qué tipo de olores te laten?', tr:'¿Qué tipo de olores le laten?', hint:'Elige hasta 2', max:2, ops:[
+   {v:'F', b:'Frescos y limpios', s:'Cítricos, acuáticos, recién bañado'},
+   {v:'D', b:'Dulces', s:'Vainilla, caramelo, tipo postre'},
+   {v:'E', b:'Cálidos y especiados', s:'Canela, ámbar, especias'},
+   {v:'A', b:'Amaderados y elegantes', s:'Maderas, cuero, tabaco'},
+   {v:'Fr', b:'Frutales', s:'Piña, mango, manzana, frutos rojos'},
+   {v:'Fl', b:'Florales', s:'Jazmín, rosa, flores blancas', soloElla:true},
+   {v:'x', b:'No sé, recomiéndame', s:'Te armamos opciones por lo demás', br:'No sé qué le gusta', sr:'Te recomendamos los que le gustan a casi todos', solo:true}]},
+ {id:'int', t:'¿Qué tanto quieres que se note?', tr:'¿Qué tanto quieres que se note?', ops:[
+   {v:1, b:'Discreto', s:'Solo lo nota quien se acerca'},
+   {v:2, b:'Que se note', s:'Que lo huelan a tu alrededor'},
+   {v:3, b:'Que deje huella', s:'Que pregunten qué traes puesto', sr:'Que le pregunten qué trae puesto'}]},
+ {id:'clima', t:'¿En qué clima lo usarás más?', tr:'¿En qué clima lo usará más?', ops:[
+   {v:'calor', b:'Calor', s:'Días de sol y bochorno'},
+   {v:'frio', b:'Frío', s:'Noches frescas e invierno'},
+   {v:'todo', b:'Todo el año', s:'Que me sirva siempre'}]},
+ {id:'pres', t:'¿Cuánto quieres invertir?', ops:null}
+];
+const PRES = {
+ botella:[{v:700,b:'Hasta $700'},{v:1200,b:'$700 a $1,200'},{v:2000,b:'$1,200 a $2,000'},{v:99999,b:'Lo que valga la pena'}],
+ decant:[{v:120,b:'Hasta $120',s:'Precio del decant de 10 ml'},{v:200,b:'$120 a $200',s:'Precio del decant de 10 ml'},{v:99999,b:'Lo que valga la pena'}]
+};
+
+let paso = -1, R = {}, resultados = [], mostrados = 3, MED = 4.2;
+const $app = document.getElementById('app');
+const $atras = document.getElementById('atras');
+const $barra = document.getElementById('barra');
+
+function esElla(){ return R.para==='ella' || R.para==='regalo_ella'; }
+function esRegalo(){ return (R.para||'').startsWith('regalo'); }
+function opsDe(q){
+  if(q.id==='pres') return PRES[R.formato];
+  let ops = q.ops.filter(o => !(o.soloElla && !esElla()));
+  if(esRegalo()){
+    ops = ops.map(o => ({...o, b: o.br||o.b, s: o.sr||o.s}));
+    if(q.id==='fam') ops = ops.filter(o=>o.solo).concat(ops.filter(o=>!o.solo)); // "No sé qué le gusta" primero
+  }
+  return ops;
+}
+function titulo(q){ return esRegalo() && q.tr ? q.tr : q.t; }
+// títulos en una sola línea: se achica la letra hasta que quepa
+function ajusta(){ document.querySelectorAll('#app h1, #app h2').forEach(t => {
+  let f = t.tagName==='H1' ? 52 : 38; t.style.fontSize = f+'px';
+  while(t.scrollWidth > t.clientWidth && f > 16){ f -= 1; t.style.fontSize = f+'px'; } }); }
+addEventListener('resize', ajusta);
+if(document.fonts) document.fonts.ready.then(ajusta);
+function pinta(html){ $app.classList.remove('fade'); void $app.offsetWidth; $app.innerHTML = html; $app.classList.add('fade'); ajusta(); window.scrollTo({top:0}); }
+
+function intro(){
+  paso = -1; $atras.classList.remove('ver'); $barra.classList.add('oculto');
+  pinta(`<section class="intro">
+    <span class="paso">Quiz de 1 minuto</span>
+    <h1 style="margin-top:8px">¿Qué perfume va contigo?</h1>
+    <p class="sub">Contesta 8 preguntas y te recomendamos 3 perfumes 100% originales que tenemos listos para entrega.</p>
+    <div class="puntos"><span>Notas verificadas</span><span>Decant o botella</span><span>Te asesoramos por WhatsApp</span></div>
+    <div class="pie"><button class="btn" onclick="ir(0)">Empezar</button></div>
+  </section>`);
+}
+
+function ir(n){
+  paso = n;
+  if(n >= PREGUNTAS.length) return mostrarResultados();
+  const q = PREGUNTAS[n], ops = opsDe(q), multi = !!q.max;
+  $atras.classList.add('ver'); $barra.classList.remove('oculto');
+  $barra.firstElementChild.style.width = (100*(n)/PREGUNTAS.length)+'%';
+  const val = R[q.id];
+  pinta(`<span class="paso">Pregunta ${n+1} de ${PREGUNTAS.length}</span>
+    <h2>${titulo(q)}</h2>${q.hint?`<p class="hint">${q.hint}</p>`:'<div style="height:12px"></div>'}
+    <div class="ops">${ops.map((o,i)=>{
+      const sel = multi ? (val||[]).includes(o.v) : val===o.v;
+      return `<button class="op ${sel?'sel':''}" data-i="${i}"><span><b>${o.b}</b>${o.s?`<small>${o.s}</small>`:''}</span><span class="chk"></span></button>`;}).join('')}
+    </div>
+    ${multi?`<div class="pie"><button class="btn" id="sig" ${(val||[]).length?'':'disabled'}>Siguiente</button></div>`:''}`);
+  $app.querySelectorAll('.op').forEach(el => el.onclick = () => elegir(q, ops[+el.dataset.i], el));
+  if(multi) document.getElementById('sig').onclick = () => ir(n+1);
+}
+
+function elegir(q, o, el){
+  if(!q.max){ R[q.id] = o.v; el.classList.add('sel'); setTimeout(()=>ir(paso+1), 180);
+    if(q.id==='para' && R.fam){ R.fam = R.fam.filter(f => f!=='Fl' || esElla()); }
+    if(q.id==='formato'){ delete R.pres; }
+    return; }
+  let arr = R[q.id] || [];
+  if(o.solo){ arr = arr.includes(o.v) ? [] : [o.v]; }
+  else {
+    arr = arr.filter(v => !opsDe(q).find(x => x.v===v && x.solo));
+    if(arr.includes(o.v)) arr = arr.filter(v => v!==o.v);
+    else { if(arr.length >= q.max) arr.shift(); arr.push(o.v); }
+  }
+  R[q.id] = arr;
+  $app.querySelectorAll('.op').forEach((b,i)=> b.classList.toggle('sel', arr.includes(opsDe(q)[i].v)));
+  document.getElementById('sig').disabled = !arr.length;
+}
+
+$atras.onclick = () => paso <= 0 ? intro() : ir(paso-1);
+
+/* ---------- recomendación ---------- */
+function precioDe(p){ const f = p.formatos[R.formato]; return f ? f.precio : null; }
+function puntua(p){
+  const why = [];
+  let s = 0, max = 0;
+  // olores (lo más importante)
+  const fams = (R.fam||[]).filter(f => f!=='x');
+  if(fams.length){
+    max += 9*fams.length;
+    fams.forEach(f => { const w = p.fam[f]||0; s += 3*w; if(w>=2) why.push(FAM[f]); });
+  }
+  // ocasión
+  // la primera ocasión del perfume es en la que más destaca
+  max += 6*R.oc.length;
+  R.oc.forEach(o => {
+    let i = p.oc.indexOf(o); if(i<0 && o==='diario') i = p.oc.indexOf('oficina');
+    if(i>=0){ s += [6,4,3][Math.min(i,2)]; why.push(OC[o]); }
+  });
+  // edad
+  const EDADES = ['teen','joven','adulto','maduro'], ie = EDADES.indexOf(R.edad);
+  max += 5;
+  if(p.edad.includes(R.edad)) s += p.edad[0]===R.edad ? 5 : 3;
+  else if(p.edad.some(e => Math.abs(EDADES.indexOf(e)-ie)===1)) s += 0;  // rango vecino: ni suma ni resta
+  else s -= 6;
+  // intensidad
+  max += 5; const d = Math.abs(p.int - R.int); s += d===0 ? 5 : d===1 ? 2 : -2; if(d===0) why.push(INT[p.int]);
+  // clima
+  max += 4;
+  if(R.clima==='todo'){ s += p.clima==='todo' ? 4 : 2; }
+  else if(p.clima===R.clima){ s += 4; why.push(CLIMA[p.clima]); }
+  else if(p.clima==='todo'){ s += 3; }
+  else { s -= 3; }
+  // presupuesto
+  max += 2; const pr = precioDe(p), lim = R.pres;
+  if(pr <= lim) s += 2; else if(pr <= lim*1.1) s -= 3; else s -= 10;
+  // regalo o "no sé": pesan más los perfumes con mejor calificación en Fragrantica (los que le gustan a casi todos)
+  if(p.rating){
+    // calificación ajustada: con pocos votos se acerca a la mediana; se compara contra la mediana de su grupo (hombre o mujer)
+    const adj = (p.rating*p.rating_n + MED*200) / (p.rating_n + 200), r = adj - MED;
+    if(!fams.length){ max += 12; s += Math.max(-8, Math.min(8, r*20)) + Math.max(-1, Math.min(3, Math.log10(p.rating_n||1)-2)) + (p.clima==='todo'?1:0); }
+    else if(esRegalo()){ s += Math.max(-2, Math.min(2, r*6)); }
+  }
+  // desempate stock parado
+  if(p.estado==='Liquidación' || p.estado==='NO RESURTIR') s += IMPULSO_STOCK_PARADO;
+  return {p, s, pct: Math.max(0, Math.min(99, Math.round(55 + 44*Math.max(0,s)/max))), why:[...new Set(why)].slice(0,3)};
+}
+function recomendar(){
+  const g = esElla() ? ['D','CD'] : ['C','CD'];
+  const pool = window.CATALOGO.filter(p => g.includes(p.genero) && p.formatos[R.formato]);
+  const rs = pool.map(p=>p.rating).filter(Boolean).sort((a,b)=>a-b); MED = rs.length ? rs[Math.floor(rs.length/2)] : 4.2;
+  let lista = pool.map(puntua);
+  lista.sort((a,b)=> b.s - a.s);
+  // fuera de presupuesto (más de 10% arriba) solo entra si no hay al menos 3 opciones
+  const dentro = lista.filter(x => precioDe(x.p) <= R.pres*1.1);
+  if(dentro.length >= 3) lista = dentro;
+  // variedad: máximo 2 de la misma marca en el top 3
+  const top = [], resto = [];
+  lista.forEach(x => { const n = top.filter(t => t.p.marca===x.p.marca).length; (top.length<3 && n<2 ? top : resto).push(x); });
+  return top.concat(resto);
+}
+
+function utm(){
+  const q = new URLSearchParams(location.search), src = q.get('utm_source') || q.get('src');
+  return `?utm_source=quiz&utm_medium=web&utm_campaign=quiz_perfume${src?`&utm_content=${encodeURIComponent(src)}`:''}`;
+}
+function waLink(p){
+  const f = R.formato==='decant' ? 'decant' : 'botella';
+  const msg = `Hola, hice el quiz de Olvera Perfumes y me salió ${p.marca} ${p.nombre}. Me interesa en ${f}.` +
+    (esRegalo() ? ` Es para regalo, ¿me lo pueden mandar envuelto?` : ` ¿Lo tienen disponible?`);
+  return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+}
+const $ = n => '$' + Number(n).toLocaleString('es-MX',{minimumFractionDigits:2, maximumFractionDigits:2});
+
+function tarjeta(x, i){
+  const p = x.p, f = p.formatos[R.formato];
+  const precio = R.formato==='decant'
+    ? `<b>${$(f.precio)}</b><small>10 ml${f.desde?` · desde ${$(f.desde)} (3 ml)`:''}</small>`
+    : `<b>${$(f.precio)}</b>${f.antes?`<s>${$(f.antes)}</s>`:''}<small>${f.ml||''}</small>`;
+  return `<article class="card ${i===0?'top':''}">
+    <div class="foto"><img src="${f.img}" alt="${p.nombre}" loading="lazy">
+      <div class="match"><b>${x.pct}%</b><small>afinidad</small></div>
+      ${i===0?'<span class="badge">Tu mejor opción</span>':''}</div>
+    <div class="info">
+      <div class="marca">${p.marca}</div>
+      <div class="nom">${p.nombre}</div>
+      ${x.why.length?`<div class="chips">${x.why.map(w=>`<span>${w}</span>`).join('')}</div>`:''}
+      <p class="notas"><b>Notas:</b> ${p.notas.replaceAll(' · ',' · ')}</p>
+      <div class="precio">${precio}</div>
+      <div class="acc">
+        <a class="btn" href="${TIENDA}${f.slug}/${utm()}" target="_blank" rel="noopener">Ver en tienda</a>
+        <a class="btn sec" href="${waLink(p)}" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+      </div>
+    </div></article>`;
+}
+
+function mostrarResultados(){
+  $barra.firstElementChild.style.width = '100%';
+  resultados = recomendar(); mostrados = 3;
+  pintaResultados();
+}
+function pintaResultados(){
+  const lista = resultados.slice(0, mostrados);
+  const quien = R.para.startsWith('regalo') ? 'Para tu regalo' : 'Tus perfumes';
+  pinta(`<div class="res-top"><span class="paso">Listo</span><h2>${quien}</h2>
+     <p class="hint">Ordenados por afinidad con tus respuestas. Todos son 100% originales y los tenemos en stock.</p>
+     ${esRegalo()?`<div class="regalo"><b>Te lo entregamos envuelto para regalo.</b> Pídelo por WhatsApp desde cualquiera de las opciones.</div>`:''}</div>
+    ${lista.length ? lista.map(tarjeta).join('') : `<p class="sub">No encontramos opciones con ese presupuesto en este formato. Prueba con otro rango o escríbenos.</p>`}
+    ${resultados.length > mostrados ? `<button class="btn sec mas" onclick="mostrados+=3;pintaResultados()">Ver 3 opciones más</button>`:''}
+    <a class="btn sec mas" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, hice el quiz de Olvera Perfumes y quiero que me ayuden a elegir.')}" target="_blank" rel="noopener">¿No te convence? Te asesoramos por WhatsApp</a>
+    <button class="btn sec" onclick="R={};intro()">Volver a empezar</button>
+    <p class="nota-legal">Precios de olveraperfumes.com, sujetos a cambio. Disponibilidad final al confirmar tu pedido.</p>`);
+  $atras.classList.add('ver');
+}
+
+intro();
+</script>
+</body>
+</html>
