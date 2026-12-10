@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Encuentra tu perfume | Olvera Perfumes</title>
-<meta name="description" content="Contesta 8 preguntas y te recomendamos 3 perfumes originales que van contigo.">
+<meta name="description" content="Contesta unas preguntas rápidas y te recomendamos 3 perfumes originales que van contigo.">
 <meta property="og:title" content="¿Qué perfume va contigo? | Olvera Perfumes">
-<meta property="og:description" content="Contesta 8 preguntas y te recomendamos 3 perfumes originales.">
+<meta property="og:description" content="Contesta unas preguntas rápidas y te recomendamos 3 perfumes originales.">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Inter:wght@400;600;700&display=swap">
@@ -79,6 +79,23 @@ h2{font-family:Lora,serif;font-weight:700;font-size:38px;line-height:1.2;margin:
 .oculto{display:none}
 .fade{animation:fade .3s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.buscador input{width:100%;font:16px Inter,sans-serif;padding:14px 16px;border:.8px solid var(--linea);border-radius:4px;margin-top:6px}
+.buscador input:focus{outline:2px solid var(--oro);outline-offset:1px}
+.elegidos{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{background:#000;color:#fff;border-radius:40px;padding:8px 14px;font-size:14px;min-height:40px}
+.tag span{color:var(--oro);margin-left:4px;font-weight:700}
+.sugeridos{display:grid;gap:8px;margin-top:12px}
+.sug{text-align:left;border:.8px solid var(--linea);border-radius:4px;padding:12px 14px;background:#fff;min-height:48px}
+.sug:hover{border-color:#000}
+.sug b{font-weight:600}.sug span{color:var(--gris);font-size:14px}
+.sug small{display:block;color:var(--gris);font-size:13px;margin-top:2px}
+.perfil{background:#faf6ea;border-left:4px solid var(--oro);border-radius:4px;padding:18px 20px;margin:14px 0 12px;text-align:left}
+.perfil small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8a6d00}
+.perfil h3{font-family:Lora,serif;font-weight:700;font-size:24px;line-height:1.2;margin:4px 0 8px}
+.perfil p{font-size:16px;line-height:1.6;color:#222}
+.perfil .cierre{font-weight:600;margin-top:8px;color:#000}
+.entrega{font-size:13px;color:var(--gris);margin:-6px 0 12px}
+.entrega.si{color:#1d6b2f;font-weight:600}
 /* pantallas grandes: más amplio */
 @media(min-width:720px){
  .wrap{padding-top:30px}
@@ -89,6 +106,7 @@ h2{font-family:Lora,serif;font-weight:700;font-size:38px;line-height:1.2;margin:
  .btn{font-size:18px;min-height:54px}
  .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center}
  .foto{max-width:420px}
+ .perfil{padding:24px 28px}.perfil h3{font-size:30px}.perfil p{font-size:17px}
  .info{padding-top:0}.nom{font-size:30px}.notas{font-size:16px}.precio b{font-size:28px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -152,6 +170,7 @@ const PREGUNTAS = [
    {v:'calor', b:'Calor', s:'Días de sol y bochorno'},
    {v:'frio', b:'Frío', s:'Noches frescas e invierno'},
    {v:'todo', b:'Todo el año', s:'Que me sirva siempre'}]},
+ {id:'tiene', t:'¿Qué perfumes tienes y te gustan?', tr:'¿Qué perfumes tiene y le gustan?', especial:true},
  {id:'pres', t:'¿Cuánto quieres invertir?', ops:null}
 ];
 const PRES = {
@@ -189,7 +208,7 @@ function intro(){
   pinta(`<section class="intro">
     <span class="paso">Quiz de 1 minuto</span>
     <h1 style="margin-top:8px">¿Qué perfume va contigo?</h1>
-    <p class="sub">Contesta 8 preguntas y te recomendamos 3 perfumes 100% originales que tenemos listos para entrega.</p>
+    <p class="sub">Contesta unas preguntas rápidas y te recomendamos 3 perfumes 100% originales, en decant o botella.</p>
     <div class="puntos"><span>Notas verificadas</span><span>Decant o botella</span><span>Te asesoramos por WhatsApp</span></div>
     <div class="pie"><button class="btn" onclick="ir(0)">Empezar</button></div>
   </section>`);
@@ -198,6 +217,7 @@ function intro(){
 function ir(n){
   paso = n;
   if(n >= PREGUNTAS.length) return mostrarResultados();
+  if(PREGUNTAS[n].especial) return preguntaTiene(n);
   const q = PREGUNTAS[n], ops = opsDe(q), multi = !!q.max;
   $atras.classList.add('ver'); $barra.classList.remove('oculto');
   $barra.firstElementChild.style.width = (100*(n)/PREGUNTAS.length)+'%';
@@ -231,6 +251,46 @@ function elegir(q, o, el){
 }
 
 $atras.onclick = () => paso <= 0 ? intro() : ir(paso-1);
+
+/* ---------- pregunta opcional: perfumes que ya tiene ---------- */
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const porId = id => window.CATALOGO.find(p => p.id===id);
+function preguntaTiene(n){
+  const q = PREGUNTAS[n]; R.tiene = R.tiene || [];
+  $atras.classList.add('ver'); $barra.classList.remove('oculto');
+  $barra.firstElementChild.style.width = (100*n/PREGUNTAS.length)+'%';
+  pinta(`<span class="paso">Pregunta ${n+1} de ${PREGUNTAS.length} · opcional</span>
+    <h2>${titulo(q)}</h2>
+    <p class="hint">${esRegalo()?'Si sabes cuáles usa, agrégalos: no le recomendamos lo que ya tiene y buscamos algo en su misma línea.':'Agrega hasta 5: no te recomendamos lo que ya tienes y buscamos algo en tu misma línea.'}</p>
+    <div class="buscador"><input id="busca" type="search" placeholder="Escribe un perfume o marca, ej. Asad" autocomplete="off" aria-label="Buscar perfume"></div>
+    <div class="elegidos" id="elegidos"></div>
+    <div class="sugeridos" id="sugeridos"></div>
+    <div class="pie"><button class="btn" id="sig">Siguiente</button></div>`);
+  const $b = document.getElementById('busca');
+  const pintaElegidos = () => {
+    document.getElementById('elegidos').innerHTML = R.tiene.map(id => { const p = porId(id); return p ? `<button class="tag" data-q="${id}">${p.nombre} <span aria-hidden="true">×</span></button>` : ''; }).join('');
+    document.getElementById('sig').textContent = R.tiene.length ? 'Siguiente' : 'Saltar esta pregunta';
+  };
+  const busca = () => {
+    const t = norm($b.value.trim());
+    const el = document.getElementById('sugeridos');
+    if(t.length < 2){ el.innerHTML = ''; return; }
+    const res = window.CATALOGO.filter(p => !R.tiene.includes(p.id) && norm(p.nombre+' '+p.marca).includes(t)).slice(0,6);
+    el.innerHTML = res.length ? res.map(p => `<button class="sug" data-a="${p.id}"><b>${p.nombre}</b> <span>${p.marca}</span><small>${p.notas.split(' · ')[0]}</small></button>`).join('')
+      : `<p class="hint" style="text-align:left">No lo tenemos en el quiz todavía. Puedes saltar esta pregunta.</p>`;
+  };
+  $b.addEventListener('input', busca);
+  document.getElementById('sugeridos').onclick = ev => {
+    const a = ev.target.closest('[data-a]');
+    if(a && R.tiene.length < 5){ R.tiene.push(a.dataset.a); $b.value=''; busca(); pintaElegidos(); $b.focus(); }
+  };
+  document.getElementById('elegidos').onclick = ev => {
+    const qq = ev.target.closest('[data-q]');
+    if(qq){ R.tiene = R.tiene.filter(x => x!==qq.dataset.q); pintaElegidos(); }
+  };
+  document.getElementById('sig').onclick = () => ir(n+1);
+  pintaElegidos();
+}
 
 /* ---------- recomendación ---------- */
 function precioDe(p){ const f = p.formatos[R.formato]; return f ? f.precio : null; }
@@ -274,13 +334,26 @@ function puntua(p){
     if(!fams.length){ max += 12; s += Math.max(-8, Math.min(8, r*20)) + Math.max(-1, Math.min(3, Math.log10(p.rating_n||1)-2)) + (p.clima==='todo'?1:0); }
     else if(esRegalo()){ s += Math.max(-2, Math.min(2, r*6)); }
   }
+  // perfumes que ya tiene: buscamos algo en la misma línea
+  const tiene = (R.tiene||[]).map(porId).filter(Boolean);
+  if(tiene.length){
+    const v = {}; tiene.forEach(t => Object.entries(t.fam).forEach(([k,w]) => v[k] = (v[k]||0) + w/tiene.length));
+    const cos = (a,b) => { let d=0,na=0,nb=0; new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{const x=a[k]||0,y=b[k]||0; d+=x*y; na+=x*x; nb+=y*y;}); return na&&nb ? d/Math.sqrt(na*nb) : 0; };
+    const sim = cos(p.fam, v);
+    const notasTiene = new Set(tiene.flatMap(t => t.notas.split(/ · |, /).map(norm)));
+    const comunes = p.notas.split(/ · |, /).map(norm).filter(x => notasTiene.has(x)).length;
+    max += 8; s += 10*sim - 3 + Math.min(3, comunes)*0.7;
+    if(sim > 0.85){ const mas = tiene.map(t => [t, cos(p.fam, t.fam)]).sort((a,b)=>b[1]-a[1])[0][0]; why.unshift('En la línea de ' + mas.nombre); }
+  }
+  // entrega inmediata (lo que hay en stock) pesa un poco más
+  if((p.formatos[R.formato]||{}).stock) s += 1.2;
   // desempate stock parado
   if(p.estado==='Liquidación' || p.estado==='NO RESURTIR') s += IMPULSO_STOCK_PARADO;
   return {p, s, pct: Math.max(0, Math.min(99, Math.round(55 + 44*Math.max(0,s)/max))), why:[...new Set(why)].slice(0,3)};
 }
 function recomendar(){
   const g = esElla() ? ['D','CD'] : ['C','CD'];
-  const pool = window.CATALOGO.filter(p => g.includes(p.genero) && p.formatos[R.formato]);
+  const pool = window.CATALOGO.filter(p => g.includes(p.genero) && p.formatos[R.formato] && !(R.tiene||[]).includes(p.id));
   const rs = pool.map(p=>p.rating).filter(Boolean).sort((a,b)=>a-b); MED = rs.length ? rs[Math.floor(rs.length/2)] : 4.2;
   let lista = pool.map(puntua);
   lista.sort((a,b)=> b.s - a.s);
@@ -320,11 +393,43 @@ function tarjeta(x, i){
       ${x.why.length?`<div class="chips">${x.why.map(w=>`<span>${w}</span>`).join('')}</div>`:''}
       <p class="notas"><b>Notas:</b> ${p.notas.replaceAll(' · ',' · ')}</p>
       <div class="precio">${precio}</div>
+      <p class="entrega ${f.stock?'si':''}">${f.stock?'Entrega inmediata':'Sobre pedido · te confirmamos tiempo de entrega'}</p>
       <div class="acc">
         <a class="btn" href="${TIENDA}${f.slug}/${utm()}" target="_blank" rel="noopener">Ver en tienda</a>
         <a class="btn sec" href="${waLink(p)}" target="_blank" rel="noopener">Pedir por WhatsApp</a>
       </div>
     </div></article>`;
+}
+
+/* ---------- descripción del perfil según sus respuestas ---------- */
+const PERFIL = {
+ F:{t:'Fresco, limpio y con buena vibra', yo:'Te gusta oler a recién bañado todo el día. Buscas un aroma ligero y natural que se sienta cómodo, pero que deje buena impresión desde el primer saludo.', el:'Le gusta oler a recién bañado todo el día. Un aroma ligero y natural que se sienta cómodo y deje buena impresión desde el primer saludo.'},
+ D:{t:'Dulce y difícil de olvidar', yo:'Te atraen los aromas que se antojan: vainilla, caramelo, notas que envuelven. Quieres un perfume que provoque cercanía y que la gente recuerde cuando ya te fuiste.', el:'Le atraen los aromas que se antojan: vainilla, caramelo, notas que envuelven. Un perfume que provoque cercanía y que la gente recuerde cuando ya se fue.'},
+ E:{t:'Cálido y magnético', yo:'Te van los aromas con carácter: especias, ámbar, calidez. Son perfumes que se sienten seguros y que atraen sin tener que esforzarse.', el:'Le van los aromas con carácter: especias, ámbar, calidez. Perfumes que se sienten seguros y que atraen sin tener que esforzarse.'},
+ A:{t:'Elegante y con personalidad', yo:'Prefieres lo sobrio a lo obvio. Maderas, cuero y notas que transmiten seguridad, de esas que se notan en los detalles.', el:'Prefiere lo sobrio a lo obvio. Maderas, cuero y notas que transmiten seguridad, de esas que se notan en los detalles.'},
+ Fr:{t:'Alegre y con energía', yo:'Te gustan los aromas jugosos y vivos: frutas, frescura y buen humor. Buscas un perfume que contagie energía y que se disfrute cada vez que lo usas.', el:'Le gustan los aromas jugosos y vivos: frutas, frescura y buen humor. Un perfume que contagie energía y que disfrute cada vez que lo use.'},
+ Fl:{t:'Delicada y sofisticada', yo:'Te encantan las flores: jazmín, rosa, flores blancas. Buscas un aroma femenino y luminoso que se sienta elegante sin esfuerzo.', el:'Le encantan las flores: jazmín, rosa, flores blancas. Un aroma femenino y luminoso que se sienta elegante sin esfuerzo.'},
+ x:{t:'Ir a lo seguro', yo:'No necesitas saber de perfumes para acertar: elegimos aromas versátiles y con muy buenas opiniones, de los que gustan desde el primer día.', el:'No necesitas saber qué le gusta para acertar: elegimos aromas versátiles y con muy buenas opiniones, de los que gustan desde el primer día.'}
+};
+const TOQUE = {F:'un toque fresco',D:'un toque dulce',E:'un toque especiado',A:'un fondo amaderado',Fr:'un toque frutal',Fl:'un toque floral'};
+const OCASION = {
+ diario:{yo:'Lo quieres para el día a día: escuela, trabajo y salidas, que te acompañe de la mañana a la noche.', el:'Lo va a usar en su día a día: escuela, trabajo y salidas, de la mañana a la noche.'},
+ citas:{yo:'Lo quieres para esos momentos especiales en los que el perfume habla por ti.', el:'Es para esos momentos especiales en los que el perfume habla por quien lo usa.'},
+ fiesta:{yo:'Lo quieres para la noche: destacar entre la gente y que te pregunten qué traes puesto.', el:'Es para la noche: destacar entre la gente y que le pregunten qué trae puesto.'},
+ formal:{yo:'Lo quieres para eventos donde cuidas cada detalle y quieres verte, y olerte, impecable.', el:'Es para eventos donde cada detalle cuenta y quiere verse, y olerse, impecable.'},
+ deporte:{yo:'Lo quieres para moverte: calor, gym y aire libre, sin perder la frescura.', el:'Es para moverse: calor, gym y aire libre, sin perder la frescura.'}
+};
+const INTENS = {1:{yo:'Prefieres algo discreto, que se descubra de cerca.', el:'Algo discreto, que se descubra de cerca.'}, 2:{yo:'Quieres que se note, sin invadir.', el:'Que se note, sin invadir.'}, 3:{yo:'Y quieres que deje huella.', el:'Y que deje huella.'}};
+function perfil(){
+  const p = esRegalo() ? 'el' : 'yo';
+  const fams = (R.fam||[]).filter(f => f!=='x');
+  const base = PERFIL[fams[0] || 'x'];
+  const titulo = (!fams.length && esRegalo() ? 'Un regalo que no falla' : base.t) + (fams[1] ? ', con ' + TOQUE[fams[1]] : '');
+  const tiene = (R.tiene||[]).map(porId).filter(Boolean).map(t => t.nombre);
+  const lista = tiene.length > 1 ? tiene.slice(0,-1).join(', ') + ' y ' + tiene.at(-1) : tiene[0];
+  const extra = tiene.length ? (p==='yo' ? ` Como ya tienes ${lista}, buscamos aromas en esa misma línea y dejamos fuera los que ya tienes.` : ` Como ya tiene ${lista}, buscamos aromas en esa misma línea y dejamos fuera los que ya tiene.`) : '';
+  const texto = `${base[p]} ${OCASION[R.oc[0]][p]} ${INTENS[R.int][p]}${extra}`;
+  return {titulo, texto, cierre: p==='yo' ? 'Estos perfumes van contigo:' : 'Estos perfumes van con su estilo:'};
 }
 
 function mostrarResultados(){
@@ -335,8 +440,10 @@ function mostrarResultados(){
 function pintaResultados(){
   const lista = resultados.slice(0, mostrados);
   const quien = R.para.startsWith('regalo') ? 'Para tu regalo' : 'Tus perfumes';
+  const pf = perfil();
   pinta(`<div class="res-top"><span class="paso">Listo</span><h2>${quien}</h2>
-     <p class="hint">Ordenados por afinidad con tus respuestas. Todos son 100% originales y los tenemos en stock.</p>
+     <section class="perfil"><small>${esRegalo()?'Su perfil olfativo':'Tu perfil olfativo'}</small><h3>${pf.titulo}</h3><p>${pf.texto}</p><p class="cierre">${pf.cierre}</p></section>
+     <p class="hint">Ordenados por afinidad con tus respuestas. Todos son 100% originales.</p>
      ${esRegalo()?`<div class="regalo"><b>Te lo entregamos envuelto para regalo.</b> Pídelo por WhatsApp desde cualquiera de las opciones.</div>`:''}</div>
     ${lista.length ? lista.map(tarjeta).join('') : `<p class="sub">No encontramos opciones con ese presupuesto en este formato. Prueba con otro rango o escríbenos.</p>`}
     ${resultados.length > mostrados ? `<button class="btn sec mas" onclick="mostrados+=3;pintaResultados()">Ver 3 opciones más</button>`:''}
