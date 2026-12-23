@@ -159,12 +159,19 @@ h1,h2{font-family:Lora,serif;font-weight:700;text-align:center;white-space:nowra
 <div class="barra-top">Perfumes 100% originales · Hasta 3 MSI</div>
 <header>
   <button class="atras" id="atras" aria-label="Pregunta anterior">← Atrás</button>
-  <img src="https://dcdn-us.mitiendanube.com/stores/005/938/542/themes/common/logo-169045724-1752086820-32078d855f8abf14f13cfe1dff1e945f1752086820-320-0.webp" alt="Olvera Perfumes" onerror="this.src='logo.webp'">
+  <img src="https://dcdn-us.mitiendanube.com/stores/005/938/542/themes/common/logo-169045724-1752086820-32078d855f8abf14f13cfe1dff1e945f1752086820-320-0.webp" alt="Olvera Perfumes" onerror="this.onerror=null;this.src='logo.webp'">
   <a class="tienda" href="https://www.olveraperfumes.com/">Tienda</a>
 </header>
 <div class="barra oculto" id="barra"><i></i></div>
 <main id="app"></main>
-<script src="catalogo.js"></script>
+<script>
+// catálogo siempre al día: sin esto el navegador guarda la versión anterior y se mezcla con la página nueva
+document.write('<script src="catalogo.js?v=' + Math.floor(Date.now()/60000) + '"><\/script>');
+</script>
+<script>
+// si un perfume no trae foto del frasco, usa la foto principal de la tienda
+(window.CATALOGO||[]).forEach(p => { p.frasco = p.frasco || ((p.formatos.botella || p.formatos.decant || {}).img) || ''; });
+</script>
 <script>
 const WHATSAPP = '528115333930';
 const TIENDA = 'https://www.olveraperfumes.com/productos/';
