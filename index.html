@@ -110,11 +110,9 @@ h1,h2{font-family:Lora,serif;font-weight:700;text-align:center;white-space:nowra
 .nom{font-family:Lora,serif;font-weight:700;font-size:26px;line-height:1.2;margin:2px 0 8px}
 .why{font-size:16px;line-height:1.5;margin-bottom:8px}
 .notas{font-size:15px;color:#333;line-height:1.55;margin-bottom:14px}
-.precio{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:auto}
+.precio{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:auto;margin-bottom:16px}
 .precio b{font-size:28px;font-weight:600}
 .precio s,.precio small{color:var(--gris);font-size:15px}
-.entrega{font-size:15px;color:var(--gris);margin:4px 0 16px}
-.entrega.si{color:#1d6b2f;font-weight:600}
 .acc{display:grid;gap:8px}
 .fin{display:grid;gap:10px;max-width:520px;margin:28px auto 0}
 .nota-legal{font-size:14px;color:var(--gris);text-align:center;line-height:1.5;margin-top:20px}
@@ -456,7 +454,6 @@ function tarjeta(x, i){
       <p class="why"><b>${x.pct}% de afinidad.</b> ${x.why.join(', ')}${x.why.length?'.':''}</p>
       <p class="notas">Notas: ${p.notas.replaceAll(' · ',', ')}.</p>
       <div class="precio">${precio}</div>
-      <p class="entrega ${f.stock?'si':''}">${f.stock?'Entrega inmediata':'Sobre pedido, te confirmamos el tiempo de entrega'}</p>
       <div class="acc">
         <a class="btn" href="${TIENDA}${f.slug}/${utm()}" target="_blank" rel="noopener">Ver en tienda</a>
         <a class="btn sec" href="${waLink(p)}" target="_blank" rel="noopener">Pedir por WhatsApp</a>
