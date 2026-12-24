@@ -13,7 +13,7 @@
 <style>
 /* Mismas piezas que olveraperfumes.com (barra dorada, header negro, Lora + Inter, botón dorado), a pantalla completa:
    de un lado la pregunta sobre dorado con un frasco, del otro las respuestas en grande. */
-:root{--oro:#D4AF37;--oro-barra:#C9A227;--negro:#000;--header:#121212;--gris:#5f5f5f;--linea:#dedede;--alto-top:108px}
+:root{--oro:#D4AF37;--panel:#f4f4f4;--oro-barra:#C9A227;--negro:#000;--header:#121212;--gris:#5f5f5f;--linea:#dedede;--alto-top:108px}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#fff;color:#000;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 body{min-height:100dvh;display:flex;flex-direction:column}
@@ -41,13 +41,13 @@ h1,h2{font-family:Lora,serif;font-weight:700;text-align:center;white-space:nowra
 
 /* pregunta: dorado + respuestas */
 .split{flex:1;display:grid;grid-template-rows:auto 1fr}
-.lado{background:var(--oro);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 20px 0;text-align:center;overflow:hidden}
+.lado{background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 20px 0;text-align:center;overflow:hidden}
 .paso{font-size:14px;color:#000}
 .lado h2{margin:4px 0 2px}
 .preg{width:100%;display:flex;flex-direction:column;align-items:center}
 .hint{font-size:14px;line-height:1.45;color:#000;max-width:46ch}
-.nicho{background:#fff;border-radius:999px 999px 0 0;display:flex;align-items:flex-end;justify-content:center;width:148px;height:142px;margin-top:12px;padding:26px 24px 10px}
-.nicho img{width:100%;height:100%;object-fit:contain;object-position:bottom}
+.frasco{height:128px;margin:10px 0 14px}
+.frasco img{height:100%;width:auto;display:block;mix-blend-mode:multiply}
 .resp{display:flex;flex-direction:column;min-width:0}
 .ops{flex:1;display:grid;grid-auto-rows:minmax(64px,1fr)}
 .op{display:flex;align-items:center;gap:16px;text-align:left;padding:10px 22px;border-bottom:1px solid var(--linea);background:#fff;transition:background .12s}
@@ -63,21 +63,23 @@ h1,h2{font-family:Lora,serif;font-weight:700;text-align:center;white-space:nowra
 .op.sel .chk:after{content:'';width:6px;height:11px;border:solid #000;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .pie{position:sticky;bottom:0;background:#fff;padding:14px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--linea)}
 
-@media(max-width:859px){.larga .nicho{height:104px;width:120px;padding:18px 20px 8px;margin-top:8px}.larga .op{padding-top:8px;padding-bottom:8px}.busqueda .nicho{display:none}.busqueda .lado{padding-bottom:18px}}
+@media(max-width:859px){.larga .frasco{height:92px;margin:8px 0 10px}.larga .op{padding-top:8px;padding-bottom:8px}.busqueda .frasco{display:none}.busqueda .lado{padding-bottom:18px}}
 
 /* inicio */
-.inicio .lado{padding:26px 20px 0;justify-content:flex-end}
-.trio{display:flex;align-items:flex-end;justify-content:center;gap:10px;width:100%}
-.trio .nicho{flex:1;max-width:200px;width:auto;height:24dvh;margin:0;padding:30px 7px 12px}
-.trio .nicho:nth-child(2){height:31dvh}
-.inicio .resp{padding:28px 24px 34px;justify-content:center;align-items:center;text-align:center}
-.sub{color:#222;font-size:18px;line-height:1.55;margin:14px 0 26px;max-width:44ch}
+.inicio{flex:1;display:flex;flex-direction:column}
+.portada{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:36px 24px 30px}
+.sub{color:#222;font-size:18px;line-height:1.55;margin:12px 0 26px;max-width:46ch}
 .inicio .btn{max-width:420px}
+/* frascos reales parados en la misma línea; --a = ancho real del frasco, --k = tamaño, --p = recorte */
+.fila{--h:43vw;display:flex;align-items:flex-end;justify-content:center;gap:4.5vw;padding:0 4vw;border-bottom:7dvh solid var(--panel)}
+.fila img{display:block;height:calc(var(--h)*var(--k));width:calc(var(--h)*var(--k)*var(--a));object-fit:cover;object-position:var(--p) 50%;flex:none}
+.fila .solo-pc{display:none}
 
 /* buscador de perfumes */
 .busca-zona{flex:1;padding:18px 20px}
 .busca-zona input{width:100%;font:18px Inter,sans-serif;padding:16px 18px;border:1.5px solid #000;border-radius:4px;background:#fff}
 .busca-zona input:focus{outline:3px solid var(--oro);outline-offset:0}
+.fija{position:sticky;top:0;z-index:2;background:#fff;padding:14px 0 10px;margin-top:-14px}
 .elegidos{display:flex;flex-wrap:wrap;gap:8px}
 .elegidos:not(:empty){margin-top:12px}
 .tag{display:flex;align-items:center;gap:8px;background:#000;color:#fff;border-radius:40px;padding:4px 16px 4px 5px;font-size:15px;min-height:44px}
@@ -93,7 +95,7 @@ h1,h2{font-family:Lora,serif;font-weight:700;text-align:center;white-space:nowra
 .vacio{font-size:16px;line-height:1.5}
 
 /* resultados */
-.perfil{background:var(--oro);padding:32px 22px 34px;text-align:center}
+.perfil{background:var(--panel);padding:32px 22px 34px;text-align:center}
 .perfil h3{font-family:Lora,serif;font-weight:700;font-size:26px;line-height:1.2;margin:6px auto 12px;max-width:24ch;text-wrap:balance}
 .perfil p{font-size:17px;line-height:1.6;max-width:62ch;margin:0 auto}
 .perfil .cierre{font-weight:700;margin-top:12px}
@@ -123,7 +125,8 @@ h1,h2{font-family:Lora,serif;font-weight:700;text-align:center;white-space:nowra
  .split .lado{position:sticky;top:0;height:calc(100dvh - var(--alto-top))}
  .paso{font-size:17px}.lado h2{margin:8px 0 6px}.hint{font-size:17px}
  .split .lado{justify-content:space-between;padding-bottom:0}
- .nicho{width:min(25vw,400px);height:min(54dvh,560px);margin-top:24px;padding:min(9vw,130px) 44px 36px}
+ .split .lado{justify-content:center}
+ .frasco{height:min(50dvh,540px);margin:36px 0 0}
  .ops{grid-auto-rows:minmax(74px,1fr)}
  .op{padding:14px 56px}
  .op b{font-size:26px}.op small{font-size:17px;margin-top:5px}
@@ -131,12 +134,12 @@ h1,h2{font-family:Lora,serif;font-weight:700;text-align:center;white-space:nowra
  .op .chk{width:30px;height:30px}
  .op:not(.sel):hover{background:#f6efd8}
  .pie{padding:18px 56px}
- .inicio .resp{order:-1;padding:40px 48px}
- .split.inicio .lado{padding:0;justify-content:flex-end}
- .trio{gap:24px;padding:0 32px}
- .trio .nicho{max-width:270px;height:46dvh;padding:70px 14px 26px}.trio .nicho:nth-child(2){height:60dvh}
- .sub{font-size:21px;margin:20px 0 34px}
+ .portada{padding:40px}
+ .sub{font-size:21px;margin:16px 0 32px}
+ .fila{--h:min(46dvh,20.4vw);gap:2.2vw;padding:0 2vw}
+ .fila .solo-pc{display:block}
  .inicio .btn{min-height:64px;font-size:21px}
+ .split.busqueda{background:linear-gradient(90deg,var(--panel) 45%,#fff 45%)}
  .busca-zona{padding:40px 56px}
  .busca-zona input{font-size:20px;padding:20px 22px}
  .sugeridos{grid-template-columns:repeat(4,1fr);gap:12px}
@@ -239,7 +242,7 @@ function opsDe(q){
 function titulo(q){ return esRegalo() && q.tr ? q.tr : q.t; }
 // títulos en una sola línea: se achica la letra hasta que quepa
 function ajusta(){ const ancho = innerWidth >= 860; document.querySelectorAll('#app h1, #app h2').forEach(t => {
-  let f = t.tagName==='H1' ? 64 : ancho ? 48 : 34; t.style.fontSize = f+'px';
+  let f = t.tagName==='H1' ? (ancho ? 84 : 64) : ancho ? 48 : 34; t.style.fontSize = f+'px';
   while(t.scrollWidth > t.clientWidth && f > 16){ f -= 1; t.style.fontSize = f+'px'; } }); }
 addEventListener('resize', ajusta);
 if(document.fonts) document.fonts.ready.then(ajusta);
@@ -258,20 +261,23 @@ function frascoDe(n){
 function lado(n, titulo, hint, extra){
   return `<div class="lado"><div class="preg"><span class="paso">Pregunta ${n+1} de ${PREGUNTAS.length}${extra||''}</span>
     <h2>${titulo}</h2>${hint?`<p class="hint">${hint}</p>`:''}</div>
-    <div class="nicho"><img src="${frascoDe(n).frasco}" alt=""></div></div>`;
+    <div class="frasco"><img src="${frascoDe(n).frasco}" alt=""></div></div>`;
 }
 function avance(n){ $atras.classList.add('ver'); $barra.classList.remove('oculto'); $barra.firstElementChild.style.width = (100*(n+1)/(PREGUNTAS.length+1))+'%'; }
 
 function intro(){
   paso = -1; vistos = {}; $atras.classList.remove('ver'); $barra.classList.add('oculto');
-  const f = ['dior-sauvage-edt','creed-aventus','ysl-black-opium'].map(porId).filter(Boolean);
-  pinta(`<section class="split inicio">
-    <div class="lado"><div class="trio">${f.map(p=>`<div class="nicho"><img src="${p.frasco}" alt="${p.nombre}"></div>`).join('')}</div></div>
-    <div class="resp">
+  // id, izquierda y derecha del frasco dentro de la foto, tamaño, solo en computadora
+  const fila = [['versace-bright-crystal',.059,.949,.70,1],['ysl-libre-edp',.300,.702,.93,1],['9pm',.299,.701,.80,0],['creed-aventus',.242,.779,1,0],
+    ['ysl-black-opium',.181,.821,.82,0],['dior-sauvage-edt',.295,.707,.92,0],['la-vie-est-belle-edp',.158,.922,.84,1],['212-vip-rose',.326,.682,1,1]]
+    .map(([id,l,r,k,pc]) => ({p:porId(id), l:l-.01, a:r-l+.02, k, pc})).filter(x => x.p);
+  pinta(`<section class="inicio">
+    <div class="portada">
       <h1>¿Qué perfume va contigo?</h1>
       <p class="sub">Contesta ${PREGUNTAS.length} preguntas rápidas y te recomendamos 3 perfumes 100% originales, en decant o botella.</p>
       <button class="btn" onclick="ir(0)">Empezar</button>
     </div>
+    <div class="fila">${fila.map(x => `<img src="${x.p.frasco}" alt="${x.p.nombre}" class="${x.pc?'solo-pc':''}" style="--a:${x.a.toFixed(3)};--k:${x.k};--p:${(100*x.l/(1-x.a)).toFixed(1)}%">`).join('')}</div>
   </section>`);
 }
 
@@ -295,6 +301,7 @@ function ir(n){
 function elegir(q, o, el){
   if(!q.max){ R[q.id] = o.v; $app.querySelectorAll('.op').forEach(b => b.classList.toggle('sel', b===el)); setTimeout(()=>ir(paso+1), 180);
     if(q.id==='gen' && R.fam){ R.fam = R.fam.filter(f => f!=='Fl' || esElla()); }
+    if(q.id==='gen' && R.tiene){ R.tiene = R.tiene.filter(id => { const p = porId(id); return p && (p.genero==='CD' || p.genero===(esElla()?'D':'C')); }); }
     if(q.id==='formato'){ delete R.pres; }
     return; }
   let arr = R[q.id] || [];
@@ -319,22 +326,22 @@ function preguntaTiene(n){
   avance(n);
   pinta(`<section class="split busqueda">${lado(n, titulo(q), esRegalo()?'Agrega los que sepas, hasta 5. No le recomendamos lo que ya tiene y buscamos algo en su línea.':'Agrega hasta 5. No te recomendamos lo que ya tienes y buscamos algo en tu línea.', ' (opcional)')}
     <div class="resp"><div class="busca-zona">
-      <input id="busca" type="search" placeholder="Busca un perfume o marca" autocomplete="off" aria-label="Buscar perfume">
-      <div class="elegidos" id="elegidos"></div>
+      <div class="fija"><input id="busca" type="search" placeholder="Busca un perfume o marca" autocomplete="off" aria-label="Buscar perfume">
+      <div class="elegidos" id="elegidos"></div></div>
       <p class="sug-t" id="sugt"></p>
       <div class="sugeridos" id="sugeridos"></div>
     </div><div class="pie"><button class="btn" id="sig"></button></div></div></section>`);
   const $b = document.getElementById('busca'), $s = document.getElementById('sugeridos'), $t = document.getElementById('sugt');
   const pintaElegidos = () => {
     document.getElementById('elegidos').innerHTML = R.tiene.map(porId).filter(Boolean).map(p => `<button class="tag" data-q="${p.id}" aria-label="Quitar ${p.nombre}"><img src="${p.frasco}" alt="">${p.nombre} <i aria-hidden="true">×</i></button>`).join('');
-    document.getElementById('sig').textContent = R.tiene.length ? 'Siguiente' : 'Saltar esta pregunta';
+    document.getElementById('sig').textContent = R.tiene.length ? 'Siguiente ('+R.tiene.length+(R.tiene.length===1?' elegido)':' elegidos)') : 'Saltar esta pregunta';
   };
   const busca = () => {
-    const t = norm($b.value.trim()), libres = window.CATALOGO.filter(p => !R.tiene.includes(p.id));
+    const t = norm($b.value.trim()), libres = window.CATALOGO.filter(p => !R.tiene.includes(p.id) && (p.genero==='CD' || p.genero===(esElla()?'D':'C'))).sort((a,b)=>b.rating_n-a.rating_n);
     let res;
     if(R.tiene.length >= 5){ $t.textContent = 'Ya agregaste 5. Quita uno si quieres cambiarlo.'; $s.innerHTML = ''; return; }
-    if(t){ res = libres.filter(p => norm(p.nombre+' '+p.marca+' '+p.nombre).includes(t)).slice(0,12); $t.textContent = res.length ? '' : 'No lo tenemos en el quiz todavía. Prueba con otro o sigue adelante.'; }
-    else { res = libres.filter(p => p.genero==='CD' || p.genero===(esElla()?'D':'C')).sort((a,b)=>b.rating_n-a.rating_n).slice(0,8); $t.textContent = 'O elige de los más conocidos'; }
+    if(t){ res = libres.filter(p => norm(p.nombre+' '+p.marca+' '+p.nombre).includes(t)); $t.textContent = res.length ? '' : 'No lo tenemos en el quiz todavía. Prueba con otro o sigue adelante.'; }
+    else { res = libres; $t.textContent = 'O elige de la lista'; }
     $s.innerHTML = res.map(p => `<button class="sug" data-a="${p.id}"><img src="${p.frasco}" alt="" loading="lazy"><b>${p.nombre}</b><span>${p.marca}</span></button>`).join('');
   };
   $b.oninput = busca;
