@@ -13,7 +13,7 @@
 <style>
 /* Mismas piezas que olveraperfumes.com (barra dorada, header negro, Lora + Inter, botón dorado), a pantalla completa:
    de un lado la pregunta sobre dorado con un frasco, del otro las respuestas en grande. */
-:root{--oro:#D4AF37;--panel:#f4f4f4;--oro-barra:#C9A227;--negro:#000;--header:#121212;--gris:#5f5f5f;--linea:#dedede;--alto-top:108px}
+:root{--oro:#D4AF37;--panel:#ececea;--tinte:#ececea;--t:#f6f6f5;--oro-barra:#C9A227;--negro:#000;--header:#121212;--gris:#5f5f5f;--linea:#dedede;--alto-top:108px}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#fff;color:#000;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 body{min-height:100dvh;display:flex;flex-direction:column}
@@ -31,7 +31,7 @@ header :focus-visible{outline-color:var(--oro)}
 .barra i{display:block;height:100%;width:0;background:#fff;transition:width .35s ease}
 .oculto{display:none}
 main{flex:1;display:flex;flex-direction:column}
-h1,h2{font-family:Lora,serif;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;line-height:1.32;width:100%}
+h1,h2{font-family:Lora,serif;font-weight:700;letter-spacing:-.025em;line-height:1;text-wrap:balance}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;text-align:center;padding:12px 18px;border-radius:15px;background:var(--oro);color:#000;font-size:18px;text-decoration:none;transition:background .15s}
 .btn:hover{background:var(--oro-barra)}
 .btn:disabled{background:#ececec;color:#767676;cursor:default}
@@ -41,39 +41,51 @@ h1,h2{font-family:Lora,serif;font-weight:700;text-align:center;white-space:nowra
 
 /* pregunta: dorado + respuestas */
 .split{flex:1;display:grid;grid-template-rows:auto 1fr}
-.lado{background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 20px 0;text-align:center;overflow:hidden}
+.lado{position:relative;background:var(--tinte,var(--panel));padding:16px 34% 20px 20px;min-height:168px;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 .paso{font-size:14px;color:#000}
-.lado h2{margin:4px 0 2px}
-.preg{width:100%;display:flex;flex-direction:column;align-items:center}
-.hint{font-size:14px;line-height:1.45;color:#000;max-width:46ch}
-.frasco{height:128px;margin:10px 0 14px}
-.frasco img{height:100%;width:auto;display:block;mix-blend-mode:multiply}
+.lado h2{font-size:clamp(29px,8.4vw,40px);margin:8px 0 6px}
+.hint{font-size:14px;line-height:1.4;color:#000;max-width:36ch}
+.frasco{position:absolute;right:14px;bottom:-30px;height:172px;display:flex;align-items:flex-end}
+.frasco img{height:100%;width:auto;display:block;rotate:7deg;filter:drop-shadow(0 14px 14px rgba(0,0,0,.28))}
+.dos img:first-child{rotate:-6deg}.dos img:last-child{rotate:8deg;margin-left:-9%;position:relative}
+.frasco.dos{height:138px;right:8px;bottom:-22px}
 .resp{display:flex;flex-direction:column;min-width:0}
 .ops{flex:1;display:grid;grid-auto-rows:minmax(64px,1fr)}
 .op{display:flex;align-items:center;gap:16px;text-align:left;padding:10px 22px;border-bottom:1px solid var(--linea);background:#fff;transition:background .12s}
 .op span:first-child{min-width:0}
 .op b{display:block;font-family:Lora,serif;font-weight:700;font-size:20px;line-height:1.2}
 .op small{display:block;color:var(--gris);font-size:14px;margin-top:3px;line-height:1.35}
+.ft{align-self:stretch;flex:none;width:92px;margin:-10px -22px -10px 0;background:var(--t);position:relative;overflow:hidden;transition:background .12s}
+.ft img{position:absolute;left:50%;top:12%;height:112%;width:auto;max-width:128%;object-fit:contain;object-position:bottom;translate:-50% 0;rotate:6deg;filter:drop-shadow(0 8px 9px rgba(0,0,0,.25))}
+.pocas .op{position:relative;overflow:hidden;background:var(--t);align-items:flex-start;padding-top:22px;padding-right:48%}
+.pocas .op small{color:#222}
+.pocas .ft{position:absolute;inset:0 0 0 auto;width:54%;margin:0;background:none;display:flex;align-items:flex-end;justify-content:center;overflow:visible}
+.pocas .ft img{position:relative;left:auto;top:auto;translate:0 8%;height:92%;max-width:none}
+.pocas .ft.dos img{height:78%}
+.pocas .op .chk{order:-1;margin:3px 0 0}
 .op .chk{margin-left:auto;width:24px;height:24px;flex:none;border:1.5px solid #767676;border-radius:50%;display:grid;place-items:center;background:#fff}
 .pocas .op b{font-size:28px}
 .multi .chk{border-radius:5px}
 .op.sel{background:#000;color:#fff}
-.op.sel small{color:#d6d6d6}
+.pocas .op.sel{background:#000}
+.op.sel small,.pocas .op.sel small{color:#d6d6d6}
 .op.sel .chk{background:var(--oro);border-color:var(--oro)}
 .op.sel .chk:after{content:'';width:6px;height:11px;border:solid #000;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .pie{position:sticky;bottom:0;background:#fff;padding:14px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--linea)}
 
-@media(max-width:859px){.larga .frasco{height:92px;margin:8px 0 10px}.larga .op{padding-top:8px;padding-bottom:8px}.busqueda .frasco{display:none}.busqueda .lado{padding-bottom:18px}}
+@media(max-width:859px){.larga .lado{min-height:132px}.larga .frasco{height:146px}.larga .op{padding-top:7px;padding-bottom:7px;gap:10px}.larga .op b{font-size:18px}.larga .op small{font-size:13px;margin-top:1px}.larga .ft{width:70px;margin:-7px -22px -7px 0}.larga .ops{grid-auto-rows:minmax(60px,1fr)}.busqueda .frasco{display:none}.busqueda .lado{padding-right:20px;min-height:0}}
 
 /* inicio */
-.inicio{flex:1;display:flex;flex-direction:column}
-.portada{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:36px 24px 30px}
-.sub{color:#222;font-size:18px;line-height:1.55;margin:12px 0 26px;max-width:46ch}
-.inicio .btn{max-width:420px}
-/* frascos reales parados en la misma línea; --a = ancho real del frasco, --k = tamaño, --p = recorte */
-.fila{--h:43vw;display:flex;align-items:flex-end;justify-content:center;gap:4.5vw;padding:0 4vw;border-bottom:7dvh solid var(--panel)}
-.fila img{display:block;height:calc(var(--h)*var(--k));width:calc(var(--h)*var(--k)*var(--a));object-fit:cover;object-position:var(--p) 50%;flex:none}
-.fila .solo-pc{display:none}
+/* portada: como la de una revista; el frasco y el fondo cambian juntos */
+.inicio{flex:1;position:relative;overflow:hidden;display:flex;flex-direction:column;background:var(--tinte);transition:background .9s ease;padding:26px 20px calc(20px + env(safe-area-inset-bottom))}
+.inicio h1{font-size:min(15.6vw,9.4dvh);line-height:.98;position:relative;z-index:1;white-space:nowrap}
+.tapa{position:relative;flex:1;min-height:190px;margin:4px 0 12px}
+.par{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;opacity:0;transform:translateX(46px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.par.va{opacity:1;transform:none}
+.par img{height:86%;width:auto;max-width:none;display:block;rotate:-6deg;translate:0 -12%;filter:drop-shadow(0 26px 24px rgba(0,0,0,.34))}
+.par img+img{height:82%;rotate:8deg;translate:0 0;margin-left:-7%;position:relative}
+.arranque{position:relative;z-index:2}
+.sub{color:#000;font-size:16px;line-height:1.45;text-align:center;text-wrap:balance;margin-bottom:14px}
 
 /* buscador de perfumes */
 .busca-zona{flex:1;padding:18px 20px}
@@ -95,9 +107,9 @@ h1,h2{font-family:Lora,serif;font-weight:700;text-align:center;white-space:nowra
 .vacio{font-size:16px;line-height:1.5}
 
 /* resultados */
-.perfil{background:var(--panel);padding:32px 22px 34px;text-align:center}
-.perfil h3{font-family:Lora,serif;font-weight:700;font-size:26px;line-height:1.2;margin:6px auto 12px;max-width:24ch;text-wrap:balance}
-.perfil p{font-size:17px;line-height:1.6;max-width:62ch;margin:0 auto}
+.perfil{background:var(--tinte,var(--panel));padding:28px 20px 32px}
+.perfil h3{font-family:Lora,serif;font-weight:700;font-size:clamp(34px,10vw,46px);line-height:1.02;letter-spacing:-.025em;margin:8px 0 16px;text-wrap:balance}
+.perfil p{font-size:17px;line-height:1.55;max-width:62ch}
 .perfil .cierre{font-weight:700;margin-top:12px}
 .cuerpo{width:100%;max-width:1320px;margin:0 auto;padding:0 22px 48px}
 .regalo{text-align:center;font-size:16px;line-height:1.5;padding:18px 0;border-bottom:1px solid var(--linea)}
@@ -121,31 +133,36 @@ h1,h2{font-family:Lora,serif;font-weight:700;text-align:center;white-space:nowra
 
 @media(min-width:860px){
  .split{grid-template:1fr / minmax(0,45fr) minmax(0,55fr);min-height:calc(100dvh - var(--alto-top))}
- .lado{padding:36px 40px}
- .split .lado{position:sticky;top:0;height:calc(100dvh - var(--alto-top))}
- .paso{font-size:17px}.lado h2{margin:8px 0 6px}.hint{font-size:17px}
- .split .lado{justify-content:space-between;padding-bottom:0}
- .split .lado{justify-content:center}
- .frasco{height:min(50dvh,540px);margin:36px 0 0}
+ .split .lado{position:sticky;top:0;height:calc(100dvh - var(--alto-top));padding:44px 40px 0 5vw;justify-content:flex-start}
+ .paso{font-size:17px}.lado h2{font-size:min(5.3vw,11.5dvh);margin:14px 0 12px}.hint{font-size:18px}
+ .frasco,.frasco.dos{position:relative;inset:auto;flex:1;min-height:0;height:auto;margin:26px 0 -5dvh;justify-content:center}
+ .frasco img{height:100%;max-width:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 28px 28px rgba(0,0,0,.32))}
+ .frasco.dos img{max-width:56%}
+ .ft{width:230px;margin:-14px -56px -14px 0}
+ .pocas .op{padding:44px 50% 40px 56px}.pocas .ft{width:52%}
  .ops{grid-auto-rows:minmax(74px,1fr)}
  .op{padding:14px 56px}
  .op b{font-size:26px}.op small{font-size:17px;margin-top:5px}
- .pocas .op b{font-size:42px}.pocas .op small{font-size:20px}
+ .pocas .op b{font-size:min(3.5vw,56px)}.pocas .op small{font-size:20px}
  .op .chk{width:30px;height:30px}
- .op:not(.sel):hover{background:#f6efd8}
+ .op:not(.sel):hover{background:color-mix(in srgb,var(--t,var(--tinte)) 40%,#fff)}
+ .pocas .op:not(.sel):hover{background:color-mix(in srgb,var(--t) 86%,#000)}
  .pie{padding:18px 56px}
- .portada{padding:40px}
- .sub{font-size:21px;margin:16px 0 32px}
- .fila{--h:min(46dvh,20.4vw);gap:2.2vw;padding:0 2vw}
- .fila .solo-pc{display:block}
- .inicio .btn{min-height:64px;font-size:21px}
- .split.busqueda{background:linear-gradient(90deg,var(--panel) 45%,#fff 45%)}
+ .inicio{padding:0 5vw;justify-content:center;min-height:calc(100dvh - 104px)}
+ .inicio h1{font-size:min(10.4vw,22.5dvh)}
+ .tapa{position:absolute;margin:0;right:1.5vw;top:2%;bottom:5%;width:39vw}
+ .par img{height:min(84%,37vw)}.par img+img{height:min(80%,35vw)}
+ .arranque{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:34px;margin-top:4.5dvh}
+ .sub{font-size:19px;text-align:left;margin:0;max-width:34ch}
+ .inicio .btn{width:auto;min-height:64px;padding:0 64px;font-size:21px}
+ .split.busqueda{background:linear-gradient(90deg,var(--tinte) 45%,#fff 45%)}
  .busca-zona{padding:40px 56px}
  .busca-zona input{font-size:20px;padding:20px 22px}
  .sugeridos{grid-template-columns:repeat(4,1fr);gap:12px}
  .sug img{height:min(19dvh,170px)}.sug b{font-size:16px}.sug span{font-size:15px}
- .perfil{padding:52px 40px 54px}.perfil h3{font-size:42px;max-width:none}.perfil p{font-size:20px}
- .cuerpo{padding:0 48px 64px}
+ .perfil{display:grid;grid-template-columns:1.15fr 1fr;column-gap:6vw;align-items:end;padding:56px 5vw 60px}
+ .perfil h3{font-size:min(5.6vw,92px);margin:12px 0 0}.perfil p{font-size:20px}
+ .cuerpo{max-width:none;padding:0 5vw 64px}
  .cards{grid-template-columns:1fr 1fr;column-gap:64px}
  .foto{height:380px}.foto img{max-height:380px}
  .top{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding:44px 0}
@@ -184,8 +201,8 @@ const CLIMA = {calor:'Para calor',frio:'Para frío',todo:'Todo el año'};
 
 const PREGUNTAS = [
  {id:'quien', t:'¿Para quién es?', ops:[
-   {v:'mi', b:'Para mí'},
-   {v:'regalo', b:'Es un regalo'}]},
+   {v:'mi', b:'Para mí', s:'Te recomendamos según tus gustos'},
+   {v:'regalo', b:'Es un regalo', s:'Te ayudamos aunque no sepas qué le gusta'}]},
  {id:'gen', t:'¿Qué perfume buscas?', tr:'¿Para quién es el regalo?', ops:[
    {v:'h', b:'De hombre', br:'Para él'},
    {v:'m', b:'De mujer', br:'Para ella'}]},
@@ -214,7 +231,7 @@ const PREGUNTAS = [
  {id:'clima', t:'¿En qué clima lo usarás más?', tr:'¿En qué clima lo usará más?', ops:[
    {v:'calor', b:'Calor', s:'Días de sol y bochorno'},
    {v:'frio', b:'Frío', s:'Noches frescas e invierno'},
-   {v:'todo', b:'Todo el año', s:'Que me sirva siempre'}]},
+   {v:'todo', b:'Todo el año', s:'Que me sirva siempre', sr:'Que le sirva siempre'}]},
  {id:'tiene', t:'¿Qué perfumes tienes y te gustan?', tr:'¿Qué perfumes tiene y le gustan?', especial:true},
  {id:'pres', t:'¿Cuánto quieres invertir?', ops:null}
 ];
@@ -241,44 +258,49 @@ function opsDe(q){
 }
 function titulo(q){ return esRegalo() && q.tr ? q.tr : q.t; }
 // títulos en una sola línea: se achica la letra hasta que quepa
-function ajusta(){ const ancho = innerWidth >= 860; document.querySelectorAll('#app h1, #app h2').forEach(t => {
-  let f = t.tagName==='H1' ? (ancho ? 84 : 64) : ancho ? 48 : 34; t.style.fontSize = f+'px';
-  while(t.scrollWidth > t.clientWidth && f > 16){ f -= 1; t.style.fontSize = f+'px'; } }); }
-addEventListener('resize', ajusta);
-if(document.fonts) document.fonts.ready.then(ajusta);
-function pinta(html){ $app.innerHTML = html; ajusta(); window.scrollTo({top:0}); }
+function pinta(html){ $app.innerHTML = html; window.scrollTo({top:0}); }
 
-/* el frasco del lado dorado va cambiando: es el que mejor va con lo contestado hasta ahora */
-let vistos = {};
-function frascoDe(n){
-  if(vistos[n] && vistos[n].k === JSON.stringify(R)) return vistos[n].p;
-  const usados = Object.keys(vistos).filter(i => +i < n).map(i => vistos[i].p.id);
-  const pool = window.CATALOGO.filter(p => !R.gen || p.genero==='CD' || p.genero===(esElla()?'D':'C'));
-  let lista = R.gen ? pool.map(puntua).sort((a,b)=>b.s-a.s).map(x=>x.p) : pool.slice().sort((a,b)=>b.rating_n-a.rating_n);
-  const p = lista.find(p => !usados.includes(p.id)) || lista[0];
-  vistos[n] = {k:JSON.stringify(R), p}; return p;
-}
+/* frascos recortados (carpeta frascos/) con el color de fondo que les queda */
+/* lado izquierdo: pareja de hombre y mujer hasta que eligen; después, solo del género elegido */
+const LADO = {h:['sauvage','aventus','ultra','eros','lmelixir','invictus','toyboy'], m:['divine','libre','opium','halloween','lveb','bright','vgg']};
+const ladoDe = n => n===0 ? ['ultra','labelle'] : n===1 || !R.gen ? ['ydp','goodgirl'] : [LADO[R.gen][(n-2) % 7]];
+/* foto de cada respuesta: un perfume que en etiquetas_quiz.csv sí tiene esa edad, ocasión, olor, clima o precio */
+const FOTOS = {
+  quien:{mi:['aventus','vgg'], regalo:['regalo']},
+  gen:{h:['sauvage'], m:['vgg']},
+  formato:{decant:['decants'], botella:{h:'eros', m:'lveb'}},
+  edad:{teen:{h:'9pm',m:'eilish'}, joven:{h:'lmelixir',m:'vgg'}, adulto:{h:'manblack',m:'goodgirl'}, maduro:{h:'asad',m:'jadore'}},
+  oc:{diario:{h:'ydp',m:'halloween'}, citas:{h:'toyboy',m:'labelle'}, fiesta:{h:'eros',m:'vgg'}, formal:{h:'manblack',m:'cdnwoman'}, deporte:{h:'invictus',m:'heredt'}},
+  fam:{F:{h:'profondo',m:'ckone'}, D:{h:'ultra',m:'yara'}, E:{h:'asad',m:'birint'}, A:{h:'aventus',m:'cdnwoman'}, Fr:{h:'hawasice',m:'yaratous'}, Fl:{m:'jadore'}, x:{h:'myslf',m:'lveb'}},
+  clima:{calor:{h:'eaufraiche',m:'divine'}, frio:{h:'khamrah',m:'opium'}, todo:{h:'ydp',m:'blush'}},
+  botella:{700:{h:'9pm',m:'yara'}, 1200:{h:'hawasice',m:'eilish'}, 2000:{h:'invictus',m:'fame'}, 99999:{h:'aventus',m:'libre'}},
+  decant:{120:{h:'asad',m:'yaracandy'}, 200:{h:'eros',m:'bright'}, 99999:{h:'ydp',m:'opium'}}
+};
+function fotoDe(q, o){ const x = (FOTOS[q.id==='pres' ? R.formato : q.id] || {})[o.v]; return !x ? [] : Array.isArray(x) ? x : x[R.gen] ? [x[R.gen]] : []; }
+let giro = null;
 function lado(n, titulo, hint, extra){
-  return `<div class="lado"><div class="preg"><span class="paso">Pregunta ${n+1} de ${PREGUNTAS.length}${extra||''}</span>
-    <h2>${titulo}</h2>${hint?`<p class="hint">${hint}</p>`:''}</div>
-    <div class="frasco"><img src="${frascoDe(n).frasco}" alt=""></div></div>`;
+  const k = ladoDe(n);
+  return `<div class="lado"><span class="paso">Pregunta ${n+1} de ${PREGUNTAS.length}${extra||''}</span>
+    <h2>${titulo}</h2>${hint?`<p class="hint">${hint}</p>`:''}
+    <div class="frasco ${k.length>1?'dos':''}">${k.map(x=>`<img src="frascos/${x}.webp" alt="">`).join('')}</div></div>`;
 }
-function avance(n){ $atras.classList.add('ver'); $barra.classList.remove('oculto'); $barra.firstElementChild.style.width = (100*(n+1)/(PREGUNTAS.length+1))+'%'; }
+function avance(n){ clearInterval(giro); $atras.classList.add('ver'); $barra.classList.remove('oculto'); $barra.firstElementChild.style.width = (100*(n+1)/(PREGUNTAS.length+1))+'%'; }
 
 function intro(){
-  paso = -1; vistos = {}; $atras.classList.remove('ver'); $barra.classList.add('oculto');
-  // id, izquierda y derecha del frasco dentro de la foto, tamaño, solo en computadora
-  const fila = [['versace-bright-crystal',.059,.949,.70,1],['ysl-libre-edp',.300,.702,.93,1],['9pm',.299,.701,.80,0],['creed-aventus',.242,.779,1,0],
-    ['ysl-black-opium',.181,.821,.82,0],['dior-sauvage-edt',.295,.707,.92,0],['la-vie-est-belle-edp',.158,.922,.84,1],['212-vip-rose',.326,.682,1,1]]
-    .map(([id,l,r,k,pc]) => ({p:porId(id), l:l-.01, a:r-l+.02, k, pc})).filter(x => x.p);
+  paso = -1; $atras.classList.remove('ver'); $barra.classList.add('oculto'); clearInterval(giro);
+  // siempre un perfume de hombre y uno de mujer
+  const P = [['aventus','vgg'],['sauvage','divine'],['eros','jadore'],['9pm','bright']];
   pinta(`<section class="inicio">
-    <div class="portada">
-      <h1>¿Qué perfume va contigo?</h1>
-      <p class="sub">Contesta ${PREGUNTAS.length} preguntas rápidas y te recomendamos 3 perfumes 100% originales, en decant o botella.</p>
+    <h1>¿Qué<br>perfume<br>va contigo?</h1>
+    <div class="tapa">${P.map((k,i) => `<div class="par ${i?'':'va'}"><img src="frascos/${k[0]}.webp" alt=""><img src="frascos/${k[1]}.webp" alt=""></div>`).join('')}</div>
+    <div class="arranque">
+      <p class="sub">Contesta ${PREGUNTAS.length} preguntas y te recomendamos 3 perfumes originales, en decant o botella.</p>
       <button class="btn" onclick="ir(0)">Empezar</button>
     </div>
-    <div class="fila">${fila.map(x => `<img src="${x.p.frasco}" alt="${x.p.nombre}" class="${x.pc?'solo-pc':''}" style="--a:${x.a.toFixed(3)};--k:${x.k};--p:${(100*x.l/(1-x.a)).toFixed(1)}%">`).join('')}</div>
   </section>`);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const im = $app.querySelectorAll('.par'), caja = $app.querySelector('.inicio'); let i = 0;
+  giro = setInterval(() => { im[i].classList.remove('va'); i = (i+1) % P.length; im[i].classList.add('va'); }, 4200);
 }
 
 function ir(n){
@@ -291,7 +313,8 @@ function ir(n){
   pinta(`<section class="split ${ops.length>5?'larga':''}">${lado(n, titulo(q), q.hint)}
     <div class="resp"><div class="ops ${multi?'multi':''} ${ops.length<3?'pocas':''}">${ops.map((o,i)=>{
       const sel = multi ? (val||[]).includes(o.v) : val===o.v;
-      return `<button class="op ${sel?'sel':''}" aria-pressed="${sel}" data-i="${i}"><span><b>${o.b}</b>${o.s?`<small>${o.s}</small>`:''}</span><span class="chk"></span></button>`;}).join('')}
+      const ft = fotoDe(q, o), g = ops.length < 3;
+      return `<button class="op ${sel?'sel':''}" aria-pressed="${sel}" data-i="${i}"><span><b>${o.b}</b>${o.s?`<small>${o.s}</small>`:''}</span><span class="chk"></span>${ft.length?`<span class="ft ${ft.length>1?'dos':''}">${ft.map(k=>`<img src="frascos/${g?'':'mini/'}${k}.webp" alt="">`).join('')}</span>`:''}</button>`;}).join('')}
     </div>
     ${multi?`<div class="pie"><button class="btn" id="sig" ${(val||[]).length?'':'disabled'}>Siguiente</button></div>`:''}</div></section>`);
   $app.querySelectorAll('.op').forEach(el => el.onclick = () => elegir(q, ops[+el.dataset.i], el));
@@ -505,7 +528,7 @@ function mostrarResultados(){
 }
 function pintaResultados(){
   const lista = resultados.slice(0, mostrados), pf = perfil();
-  pinta(`<section class="perfil"><span class="paso">${esRegalo()?'Su perfil':'Tu perfil'}</span><h3>${pf.titulo}</h3><p>${pf.texto}</p><p class="cierre">${pf.cierre}</p></section>
+  pinta(`<section class="perfil"><div><span class="paso">${esRegalo()?'Su perfil':'Tu perfil'}</span><h3>${pf.titulo}</h3></div><div><p>${pf.texto}</p><p class="cierre">${pf.cierre}</p></div></section>
     <div class="cuerpo">
     ${esRegalo()?`<p class="regalo"><b>Te lo entregamos envuelto para regalo.</b> Pídelo por WhatsApp desde cualquiera de las opciones.</p>`:''}
     ${lista.length ? `<div class="cards">${lista.map(tarjeta).join('')}</div>` : `<p class="regalo">No encontramos opciones con ese presupuesto en este formato. Prueba con otro rango o escríbenos.</p>`}
